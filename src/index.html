@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BudgetWise - Smart Budgeting for Students">
+    <title>BudgetWise | Smart Budgeting Powered by AI</title>
+    <link href="./output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .blob {
+            animation: blob 7s infinite;
+        }
+        
+        @keyframes blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .gradient-indigo-purple {
+            background: linear-gradient(135deg, rgb(59, 130, 246) 0%, rgb(29, 78, 216) 100%);
+        }
+        
+        .gradient-green-emerald {
+            background: linear-gradient(135deg, rgb(34, 197, 94) 0%, rgb(16, 185, 129) 100%);
+        }
+        
+        .gradient-orange-amber {
+            background: linear-gradient(135deg, rgb(249, 115, 22) 0%, rgb(245, 158, 11) 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect border-b border-gray-100">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <img src="assets/logo.png" alt="BudgetWise Logo" class="h-8">
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-10">
+                    <a href="#about" class="nav-link text-gray-700 hover:text-gray-900 font-medium text-sm transition">About</a>
+                    <a href="#features" class="nav-link text-gray-700 hover:text-gray-900 font-medium text-sm transition">Features</a>
+                    <a href="#how" class="nav-link text-gray-700 hover:text-gray-900 font-medium text-sm transition">How it works</a>
+                    <a href="#preview" class="nav-link text-gray-700 hover:text-gray-900 font-medium text-sm transition">App Preview</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#cta" class="hidden md:inline-flex items-center gap-2 gradient-indigo-purple hover:opacity-90 text-white font-semibold py-2.5 px-6 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">
+                        Get Started
+                    </a>
+                    <button class="md:hidden text-gray-700 focus:outline-none" id="menuBtn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden py-4 border-t" id="mobileMenu">
+                <div class="flex flex-col space-y-4">
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition">About</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-600 font-medium transition">Features</a>
+                    <a href="#how" class="text-gray-700 hover:text-blue-600 font-medium transition">How it works</a>
+                    <a href="#preview" class="text-gray-700 hover:text-blue-600 font-medium transition">App Preview</a>
+                    <a href="#cta" class="inline-flex items-center justify-center gap-2 gradient-indigo-purple text-white font-semibold py-2.5 px-6 rounded-full shadow-lg">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 md:pt-32 md:pb-32 overflow-hidden">
+        <!-- Animated Background Blobs -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 blob"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-cyan-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 blob" style="animation-delay: 4s;"></div>
+        
+        <div class="container mx-auto px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+                <div class="md:w-1/2 fade-in">
+                    <div class="inline-block mb-6 px-4 py-2 bg-blue-50 rounded-full">
+                        <span class="text-blue-600 font-semibold text-sm">✨ AI-Powered Budgeting</span>
+                    </div>
+                    <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900 mb-6">
+                        Smart Budgeting.<br/>
+                        <span class="gradient-text">Smarter Decisions.</span><br/>
+                        Powered by AI.
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-10 leading-relaxed max-w-lg">
+                        Built for students to track expenses, save smarter, and stay financially in control with intelligent insights.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="assets/BudgetWise.apk" download class="inline-flex items-center justify-center gap-2 gradient-indigo-purple hover:opacity-90 text-white font-bold py-4 px-8 rounded-full shadow-xl transition-all duration-300 transform hover:scale-105">
+                            <i class="fab fa-android"></i>
+                            Download App
+                        </a>
+                        <a href="#preview" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-900 font-bold py-4 px-8 rounded-full shadow-lg border-2 border-gray-200 transition-all duration-300">
+                            <i class="fas fa-images"></i>
+                            Preview App
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center fade-in">
+                    <div class="relative">
+                        <div class="absolute inset-0 gradient-purple-blue rounded-3xl blur-3xl opacity-30"></div>
+                        <div class="relative">
+                            <img src="assets/image2.png" alt="BudgetWise App Interface" class="w-full max-w-xl drop-shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 bg-gradient-to-br from-blue-50 via-cyan-50 to-sky-50">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <div class="inline-block mb-4 px-4 py-2 bg-white rounded-full shadow-sm">
+                        <span class="text-blue-600 font-semibold text-sm">WHY BUDGETWISE</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                        Your Financial Success, <span class="gradient-text">Simplified</span>
+                    </h2>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        We're on a mission to empower students with the financial tools they need to succeed. Our AI-powered platform makes budgeting effortless and intelligent.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Designed Specifically for Students</h4>
+                                <p class="text-gray-600">Built around real student financial challenges—allowance management, limited income, shared expenses, and everyday spending needs.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Smarter Budgeting with AI Guidance</h4>
+                                <p class="text-gray-600">Provides intelligent insights, spending reminders, and personalized recommendations to help students make better financial decisions.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Complete Expense & Savings Management</h4>
+                                <p class="text-gray-600">Track expenses through manual entry, voice input, or smart scan, while also managing savings goals and budgeting in one unified platform.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Encourages Financial Discipline & Awareness</h4>
+                                <p class="text-gray-600">Promotes responsible spending, builds saving habits, and helps students develop lifelong financial management skills.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-blue-600 rounded-3xl blur-2xl opacity-20"></div>
+                        <div class="relative">
+                            <img src="assets/image3.png" alt="BudgetWise App Interface" class="w-full max-w-xl drop-shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block mb-4 px-4 py-2 bg-blue-50 rounded-full">
+                    <span class="text-blue-600 font-semibold text-sm">FEATURES</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Everything You Need</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Powerful Features to Help Students Take Control of Their Finances.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-cyan-50 p-8 rounded-3xl border border-blue-100">
+                    <div class="w-16 h-16 gradient-indigo-purple rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-wallet text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Personal Budgeting</h3>
+                    <p class="text-gray-600 leading-relaxed">Create and manage your personal budget, monitor spending, and stay in control of your allowance.</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-3xl border border-purple-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-users text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Group Budgeting</h3>
+                    <p class="text-gray-600 leading-relaxed">Collaborate on shared finances with friends, organizations, or school groups using flexible group budgeting options.</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-3xl border border-green-100">
+                    <div class="w-16 h-16 gradient-green-emerald rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-receipt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Expense Management</h3>
+                    <p class="text-gray-600 leading-relaxed">Record expenses easily through manual entry, voice-to-text input, or smart scanning using OCR technology.</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-orange-50 to-amber-50 p-8 rounded-3xl border border-orange-100">
+                    <div class="w-16 h-16 gradient-orange-amber rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-piggy-bank text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Savings & Financial Goals</h3>
+                    <p class="text-gray-600 leading-relaxed">Set savings targets, track progress, and develop better financial habits with guided goal planning.</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-cyan-50 to-blue-50 p-8 rounded-3xl border border-cyan-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-robot text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">AI Financial Coach</h3>
+                    <p class="text-gray-600 leading-relaxed">Receive personalized insights, spending reminders, and intelligent recommendations to help you make smarter money decisions.</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-3xl border border-indigo-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-chart-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Analytics & Reports</h3>
+                    <p class="text-gray-600 leading-relaxed">Understand your financial behavior with visual dashboards, spending trends, and detailed financial summaries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works Section -->
+    <section id="how" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block mb-4 px-4 py-2 bg-blue-50 rounded-full">
+                    <span class="text-blue-600 font-semibold text-sm">HOW IT WORKS</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Simple. Smart. Effective.</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Get started in minutes and take control of your financial future with our intuitive platform.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+                <div class="relative">
+                    <div class="card-hover bg-white p-8 rounded-3xl border-2 border-blue-100 shadow-lg">
+                        <div class="absolute -top-6 -left-6 w-16 h-16 gradient-indigo-purple rounded-2xl flex items-center justify-center shadow-xl">
+                            <span class="text-white text-2xl font-bold">1</span>
+                        </div>
+                        <div class="mb-6 mt-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-wallet text-3xl text-blue-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Set Up Your Budget</h3>
+                        <p class="text-gray-600 leading-relaxed">Input your allowance or income, add categories, and define your spending priorities.</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="card-hover bg-white p-8 rounded-3xl border-2 border-purple-100 shadow-lg">
+                        <div class="absolute -top-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-xl">
+                            <span class="text-white text-2xl font-bold">2</span>
+                        </div>
+                        <div class="mb-6 mt-4">
+                            <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-receipt text-3xl text-purple-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Track Your Expenses</h3>
+                        <p class="text-gray-600 leading-relaxed">Log expenses manually, scan receipts or items using Smart Scan, or use voice input for quick entries.</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="card-hover bg-white p-8 rounded-3xl border-2 border-green-100 shadow-lg">
+                        <div class="absolute -top-6 -left-6 w-16 h-16 gradient-green-emerald rounded-2xl flex items-center justify-center shadow-xl">
+                            <span class="text-white text-2xl font-bold">3</span>
+                        </div>
+                        <div class="mb-6 mt-4">
+                            <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-chart-line text-3xl text-green-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Monitor & Save</h3>
+                        <p class="text-gray-600 leading-relaxed">See spending insights, stay informed with real-time tracking, and work toward your savings goals.</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="card-hover bg-white p-8 rounded-3xl border-2 border-cyan-100 shadow-lg">
+                        <div class="absolute -top-6 -left-6 w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-xl">
+                            <span class="text-white text-2xl font-bold">4</span>
+                        </div>
+                        <div class="mb-6 mt-4">
+                            <div class="w-16 h-16 bg-cyan-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-robot text-3xl text-cyan-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Get AI Guidance</h3>
+                        <p class="text-gray-600 leading-relaxed">Receive personalized financial tips, smart recommendations, and spending alerts from the AI Financial Coach.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Preview Section - Updated for 1404x993 images -->
+    <section id="preview" class="py-20 md:py-32 bg-gray-50">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="inline-block mb-4 px-4 py-2 bg-blue-50 rounded-full">
+                    <span class="text-blue-600 font-semibold text-sm">APP PREVIEW</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">See BudgetWise in Action</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Experience our clean and intuitive interface</p>
+            </div>
+
+            <!-- Carousel Container - Adjusted for 1186x798 -->
+            <div class="max-w-3xl mx-auto">
+                <div id="appCarousel" class="relative">
+                    <!-- Carousel Wrapper with 1186x798 aspect ratio -->
+                    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 shadow-xl" style="aspect-ratio: 1186/798;">
+                        <!-- Slide 1 - Active -->
+                        <div class="absolute inset-0 duration-700 ease-in-out opacity-100" data-slide="0">
+                            <img src="assets/preview-1.png" 
+                                alt="Personal Budgeting" 
+                                class="w-full h-full object-contain">
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="absolute inset-0 duration-700 ease-in-out opacity-0" data-slide="1">
+                            <img src="assets/preview-2.png" 
+                                alt="group budgeting"
+                                class="w-full h-full object-contain">
+                        </div>
+                        
+                        <!-- Slide 3 -->
+                        <div class="absolute inset-0 duration-700 ease-in-out opacity-0" data-slide="2">
+                            <img src="assets/preview-3.png" 
+                                alt="Expense Management" 
+                                class="w-full h-full object-contain">
+                        </div>
+                        
+                        <!-- Slide 4 -->
+                        <div class="absolute inset-0 duration-700 ease-in-out opacity-0" data-slide="3">
+                            <img src="assets/preview-4.png" 
+                                alt="AI Financial Coach" 
+                                class="w-full h-full object-contain">
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center justify-center gap-4 mt-6">
+                        <!-- Previous Button -->
+                        <button id="prevBtn" 
+                                class="w-10 h-10 md:w-12 md:h-12 bg-white/95 hover:bg-white text-blue-600 rounded-full shadow-md flex items-center justify-center transition-all hover:scale-110 z-20 border border-gray-200">
+                            <i class="fas fa-chevron-left text-lg md:text-xl"></i>
+                        </button>
+                        
+                        <!-- Slide Counter -->
+                        <div class="text-gray-600 font-medium text-sm">
+                            <span id="slideCounter">1</span> / 4
+                        </div>
+                        
+                        <!-- Next Button -->
+                        <button id="nextBtn" 
+                                class="w-10 h-10 md:w-12 md:h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-md flex items-center justify-center transition-all hover:scale-110 z-20">
+                            <i class="fas fa-chevron-right text-lg md:text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Slide Indicators -->
+                    <div class="flex justify-center gap-2 mt-4">
+                        <button class="slide-indicator w-6 h-1.5 rounded-full bg-blue-600 transition-all duration-300" data-slide-to="0"></button>
+                        <button class="slide-indicator w-1.5 h-1.5 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300" data-slide-to="1"></button>
+                        <button class="slide-indicator w-1.5 h-1.5 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300" data-slide-to="2"></button>
+                        <button class="slide-indicator w-1.5 h-1.5 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300" data-slide-to="3"></button>
+                    </div>
+                </div>
+                
+                <!-- Optional: Add captions for each slide -->
+                <div id="slideCaptions" class="mt-6 text-center">
+                    <div class="caption text-gray-700 font-medium hidden" data-caption="0">Personal Budgeting</div>
+                    <div class="caption text-gray-700 font-medium hidden" data-caption="1">Group Budgeting</div>
+                    <div class="caption text-gray-700 font-medium hidden" data-caption="2">Expense Management</div>
+                    <div class="caption text-gray-700 font-medium hidden" data-caption="3">AI Financial Coach</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - Updated with simple text -->
+    <section id="cta" class="py-20 md:py-32 gradient-indigo-purple relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        </div>
+        <div class="container mx-auto px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Start Budgeting?</h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Join students who are already taking control of their finances with BudgetWise.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="assets/BudgetWise.apk" download class="inline-flex items-center justify-center gap-2 bg-white text-blue-600 hover:bg-gray-50 font-bold py-4 px-8 rounded-full shadow-xl transition-all duration-300 transform hover:scale-105">
+                    <i class="fab fa-android"></i>
+                    Download Now
+                </a>
+            </div>
+            
+            <!-- Simple text for Android information -->
+            <p class="text-white text-sm mt-4">115 MB • Android 8.0+</p>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-8">
+                <!-- Brand - Left side -->
+                <div class="md:w-1/3">
+                    <div class="text-3xl font-bold mb-3">
+                        <span class="text-white">Budget</span><span class="text-blue-400">Wise</span>
+                    </div>
+                    <p class="text-gray-300 text-lg">
+                        Smart budgeting for students, powered by AI.
+                    </p>
+                </div>
+
+                <!-- Links - Right side -->
+                <div class="md:w-2/3">
+                    <div class="flex flex-col md:flex-row md:justify-end md:items-start gap-12">
+                        <!-- Quick Links -->
+                        <div>
+                            <h4 class="text-white font-bold text-xl mb-4">Quick Links</h4>
+                            <ul class="space-y-3 text-lg">
+                                <li><a href="#about" class="text-gray-300 hover:text-white hover:underline transition">About</a></li>
+                                <li><a href="#features" class="text-gray-300 hover:text-white hover:underline transition">Features</a></li>
+                                <li><a href="#preview" class="text-gray-300 hover:text-white hover:underline transition">Preview</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Download -->
+                        <div>
+                            <h4 class="text-white font-bold text-xl mb-4">Get the App</h4>
+                            <ul class="space-y-3 text-lg">
+                                <li><a href="#cta" class="text-gray-300 hover:text-white hover:underline transition">Download</a></li>
+                            </ul>
+                            <p class="text-gray-400 text-base mt-3">Android 8.0+ • 115 MB</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-gray-800 pt-6 text-center">
+                <p class="text-gray-400 text-lg">&copy; 2026 BudgetWise. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Working Carousel Functionality
+        const carousel = document.getElementById('appCarousel');
+        const slides = document.querySelectorAll('[data-slide]');
+        const indicators = document.querySelectorAll('.slide-indicator');
+        const captions = document.querySelectorAll('.caption');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+
+        let currentSlide = 0;
+        let autoSlideInterval;
+
+        // Initialize carousel
+        function initCarousel() {
+            updateCarousel();
+            startAutoSlide();
+        }
+
+        // Update carousel display
+        function updateCarousel() {
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.style.opacity = '0';
+                slide.style.zIndex = '0';
+            });
+            
+            // Show current slide
+            slides[currentSlide].style.opacity = '1';
+            slides[currentSlide].style.zIndex = '10';
+            
+            // Update indicators
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.remove('bg-gray-300', 'hover:bg-gray-400', 'w-1.5');
+                    indicator.classList.add('bg-blue-600', 'w-6');
+                } else {
+                    indicator.classList.remove('bg-blue-600', 'w-6');
+                    indicator.classList.add('bg-gray-300', 'hover:bg-gray-400', 'w-1.5');
+                }
+            });
+            
+            // Update captions
+            captions.forEach((caption, index) => {
+                if (index === currentSlide) {
+                    caption.classList.remove('hidden');
+                } else {
+                    caption.classList.add('hidden');
+                }
+            });
+            
+            // Update counter
+            slideCounter.textContent = currentSlide + 1;
+        }
+
+        // Go to specific slide
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+            resetAutoSlide();
+        }
+
+        // Next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateCarousel();
+            resetAutoSlide();
+        }
+
+        // Previous slide
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateCarousel();
+            resetAutoSlide();
+        }
+
+        // Auto slide functionality
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        // Event listeners
+        if (prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+        }
+
+        if (indicators.length > 0) {
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => goToSlide(index));
+            });
+        }
+
+        // Pause auto-slide on hover
+        if (carousel) {
+            carousel.addEventListener('mouseenter', () => {
+                clearInterval(autoSlideInterval);
+            });
+
+            carousel.addEventListener('mouseleave', () => {
+                startAutoSlide();
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initCarousel);
+    </script>
+</body>
+</html>
